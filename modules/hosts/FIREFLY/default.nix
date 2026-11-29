@@ -13,8 +13,6 @@
       development
       office
       termstuff
-      images
-      fastfetch
       mpv
     ];
   };

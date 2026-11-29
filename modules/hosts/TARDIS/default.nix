@@ -14,7 +14,6 @@
       gaming
       termstuff
       images
-      fastfetch
       mpv
       virtualization
     ];

@@ -5,6 +5,10 @@
   flake.nixosModules.termstuff = moduleWithSystem (
     { pkgs, ... }: {
 
+      imports = with self.nixosModules; [
+        fastfetch
+      ];
+
       environment.systemPackages = with pkgs; [
         cava
         terminal-toys
