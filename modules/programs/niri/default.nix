@@ -27,24 +27,25 @@
       xdg.portal.config.niri = {
         "org.freedesktop.impl.portal.FileChooser" = [ "gtk" ];
       };
-      environment.systemPackages = with pkgs; [
-        awww
-        btop
-        brightnessctl
-        spotatui
-        (vesktop.override {
+      environment.systemPackages = [
+        pkgs.awww
+        pkgs.btop
+        pkgs.brightnessctl
+        pkgs.spotatui
+        (pkgs.vesktop.override {
           withMiddleClickScroll = true;
         })
-        xwayland-satellite
-        floorp-bin
+        pkgs.xwayland-satellite
+        self'.packages.zen-browser
       ];
     }
   );
-  perSystem = { pkgs, ... }: {
+  perSystem = { pkgs, inputs', ... }: {
     packages.niri = inputs.wrappers.wrappers.niri.wrap {
       inherit pkgs;
       "config.kdl".path = ./config.kdl;
     };
+    packages.zen-browser = inputs'.zen-browser.packages.default;
   };
 }
 

@@ -16,7 +16,10 @@
     services = {
       openssh.enable = true;
       avahi.enable = true;
-      power-profiles-daemon.enable = true;
+      tuned = {
+        enable = true;
+        ppdSupport = true;
+      };
       udisks2.enable = true;
       gvfs.enable = true;
       upower.enable = true;
