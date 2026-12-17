@@ -28,13 +28,6 @@
     };
 
     nixpkgs = {
-      overlays = [
-        (final: prev: {
-          power-profiles-daemon = prev.power-profiles-daemon.overrideAttrs (oldAttrs: {
-            doCheck = false;
-          });
-        })
-      ];
       config = {
         allowUnfree = true;
         packageOverrides = pkgs: {

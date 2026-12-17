@@ -10,6 +10,7 @@
         libraries = with pkgs; [
           util-linux
           stdenv.cc.cc
+          stdenv.cc.cc.lib
           zlib
           libusb1
           libGLU

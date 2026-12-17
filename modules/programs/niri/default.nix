@@ -31,7 +31,7 @@
         pkgs.awww
         pkgs.btop
         pkgs.brightnessctl
-        pkgs.spotatui
+        self'.packages.spotatui
         (pkgs.vesktop.override {
           withMiddleClickScroll = true;
         })
@@ -46,6 +46,16 @@
       "config.kdl".path = ./config.kdl;
     };
     packages.zen-browser = inputs'.zen-browser.packages.default;
+    packages.spotatui = inputs'.spotatui.packages.default.overrideAttrs (oldAttrs: {
+      buildFeatures = [
+        "cover-art"
+        "local-files"
+        "internet-radio"
+        "youtube"
+        "soloist"
+        "audio-viz"
+      ];
+    });
   };
 }
 

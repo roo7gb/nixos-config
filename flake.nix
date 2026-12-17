@@ -19,6 +19,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # spotify
+    spotatui = {
+      url = "github:LargeModGames/spotatui";
+    };
+
     # flake parts
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
