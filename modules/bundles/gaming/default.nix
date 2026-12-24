@@ -19,6 +19,13 @@
     in {
       imports = modules;
       environment.systemPackages = packages ++ [ unfreePkgs.vintagestory ];
+      programs = {
+        gamemode.enable = true;
+        gamescope = {
+          enable = true;
+          capSysNice = true;
+        };
+      };
     }
   );
 }
