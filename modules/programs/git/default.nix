@@ -14,14 +14,17 @@
     packages.git = inputs.wrappers.wrappers.git.wrap {
       inherit pkgs;
       runtimePkgs = with pkgs; [
-        git-credential-oauth
+        git-credential-manager
       ];
       settings = {
         user = {
           name = "roo7gb";
           email = "miasma1007@gmail.com";
         };
-        credential.helper = "oauth";
+        credential = {
+          helper = "${pkgs.git-credential-manager}/bin/git-credential-manager";
+          credientialStore = "cache";
+        };
       };
     };
   };
