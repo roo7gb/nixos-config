@@ -23,7 +23,7 @@
         };
         credential = {
           helper = "${pkgs.git-credential-manager}/bin/git-credential-manager";
-          credientialStore = "cache";
+          credentialStore = "secretservice";
         };
       };
     };
